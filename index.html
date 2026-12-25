@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClauseLens | Contract Intelligence</title>
+<style>
+:root {
+  --bg:#090e19;
+  --panel:#111a2b;
+  --border:#26344a;
+  --text:#edf2fa;
+  --muted:#91a0b7;
+  --blue:#659cff;
+  --green:#42d6a0;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+header {
+  height:75px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.logo {font-size:23px;font-weight:800;letter-spacing:-1px;}
+.logo span {color:var(--blue);}
+.tag {
+  color:var(--green);
+  font-size:11px;
+  border:1px solid #285d50;
+  padding:6px 10px;
+  border-radius:20px;
+}
+main {max-width:1100px;margin:55px auto;padding:0 22px;}
+.eyebrow {
+  color:var(--blue);
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+h1 {font-size:clamp(32px,5vw,49px);margin:14px 0;}
+.subtitle {color:var(--muted);line-height:1.7;}
+.layout {
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:20px;
+  margin-top:35px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:25px;
+}
+h2 {font-size:17px;margin:0 0 20px;}
+label {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin:18px 0 9px;
+}
+select,textarea {
+  width:100%;
+  background:#0b1220;
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:var(--text);
+  padding:13px;
+  font:inherit;
+}
+textarea {min-height:190px;resize:vertical;line-height:1.6;}
+button {
+  background:var(--blue);
+  color:#07101f;
+  border:0;
+  border-radius:9px;
+  padding:13px 20px;
+  font-weight:700;
+  cursor:pointer;
+}
+button:hover {filter:brightness(1.12);}
+.analyze {width:100%;margin-top:16px;}
+.result {display:none;margin-top:20px;}
+.result p {color:var(--muted);line-height:1.7;font-size:14px;}
+.metric {
+  background:#0b1220;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+}
+.metric small {color:var(--muted);}
+.metric strong {display:block;margin-top:8px;font-size:21px;}
+.status {color:var(--green)!important;}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:35px 15px;
+  border-top:1px solid var(--border);
+  margin-top:65px;
+}
+@media(max-width:750px) {
+  .layout {grid-template-columns:1fr;}
+  main {margin-top:35px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Clause<span>Lens</span></div>
+  <div class="tag">OPEN SOURCE PROJECT</div>
+</header>
+
+<main>
+  <div class="eyebrow">LEGAL TECHNOLOGY / CONTRACT INTELLIGENCE</div>
+  <h1>Understand Every Clause.</h1>
+  <p class="subtitle">
+    A contract analysis workspace designed for the oil and gas industry.
+    Explore contractual provisions and identify potential legal risks.
+  </p>
+
+  <div class="layout">
+    <section class="card">
+      <h2>Clause Analyzer</h2>
+
+      <label for="category">Contractual provision</label>
+      <select id="category">
+        <option value="auto">Automatic detection</option>
+        <option value="stabilization">Stabilization Clause</option>
+        <option value="change">Change of Law Clause</option>
+        <option value="force">Force Majeure Clause</option>
+        <option value="non">Non-Vitiation Clause</option>
+        <option value="other">Other / General Provision</option>
+      </select>
+
+      <label for="clause">Insert contractual text</label>
+      <textarea id="clause" placeholder="Paste your contractual provision here..."></textarea>
+
+      <button class="analyze" onclick="analyzeClause()">
+        Analyze Provision →
+      </button>
+
+      <div class="result" id="result">
+        <h2>Analysis Results</h2>
+        <div class="metric">
+          <small>IDENTIFIED PROVISION</small>
+          <strong id="type">—</strong>
+        </div>
+        <div class="metric">
+          <small>PRELIMINARY RISK INDICATOR</small>
+          <strong id="risk">—</strong>
+        </div>
+        <p id="explanation"></p>
+        <p id="warning"></p>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Platform Overview</h2>
+      <div class="metric">
+        <small>INDUSTRY FOCUS</small>
+        <strong>Oil & Gas</strong>
+      </div>
+      <div class="metric">
+        <small>CORE FUNCTION</small>
+        <strong>Clause Analysis</strong>
+      </div>
+      <div class="metric">
+        <small>PROJECT STATUS</small>
+        <strong class="status">Prototype v1.0</strong>
+      </div>
+      <p>
+        ClauseLens is an open-source initiative focused on
+        contractual intelligence, legal research and risk assessment.
+      </p>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  ClauseLens © 2026 · Open Source Legal Technology
+  <br><br>
+  Preliminary educational analysis only. Not legal advice.
+</footer>
+
+<script>
+const provisions = {
+  stabilization: {
+    name:"Stabilization Clause",
+    explanation:"This provision may protect the contractual or economic equilibrium against certain changes in the legal or regulatory framework. Examine its scope, remedies and applicability.",
+    risk:"Depends on drafting"
+  },
+  change: {
+    name:"Change of Law Clause",
+    explanation:"This provision addresses the consequences of changes in applicable law. Review the definition of change, materiality threshold, notification duties and adjustment mechanisms.",
+    risk:"Depends on drafting"
+  },
+  force: {
+    name:"Force Majeure Clause",
+    explanation:"This provision concerns events that may excuse or suspend contractual performance. Review causation, foreseeability, mitigation and notification requirements.",
+    risk:"Depends on drafting"
+  },
+  non: {
+    name:"Non-Vitiation Clause",
+    explanation:"This provision may seek to preserve certain contractual or insurance protections despite specified acts or omissions. Its effect depends on wording, applicable law and the underlying policy.",
+    risk:"Depends on drafting"
+  },
+  other: {
+    name:"General Contractual Provision",
+    explanation:"A specific classification could not be established. Review the wording, allocation of obligations, remedies and interaction with other contractual provisions.",
+    risk:"Not classified"
+  }
+};
+
+function analyzeClause() {
+  const input = document.getElementById("clause").value.trim();
+  const selected = document.getElementById("category").value;
+
+  if (!input) {
+    alert("Please insert a contractual provision first.");
+    return;
+  }
+
+  let key = selected;
+
+  if (key === "auto") {
+    const text = input.toLowerCase();
+
+    if (text.includes("stabilization") || text.includes("economic equilibrium")) key = "stabilization";
+    else if (text.includes("change of law") || text.includes("change in law")) key = "change";
+    else if (text.includes("force majeure") || text.includes("beyond its control")) key = "force";
+    else if (text.includes("non-vitiation") || text.includes("not be invalidated")) key = "non";
+    else key = "other";
+  }
+
+  const item = provisions[key];
+
+  document.getElementById("type").textContent = item.name;
+  document.getElementById("risk").textContent = item.risk;
+  document.getElementById("explanation").textContent = item.explanation;
+  document.getElementById("warning").textContent =
+    "Note: This is a preliminary keyword-based demonstration, not a complete legal assessment. No legal conclusion can be drawn without reviewing the full contract and applicable law.";
+
+  document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
